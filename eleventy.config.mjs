@@ -43,6 +43,7 @@ const enDate = (s) => (s ? new Date((s.length === 10 ? s + "T00:00" : s) + ":00Z
 const fmt = (s, opts) => (s ? new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", ...opts }).format(enDate(s)) : "");
 const heure = (s) => (s && s.length > 10 ? s.slice(11, 16).replace(":", "h") : "");
 
+const jourDe = (d) => String(d || "").slice(0, 10);
 // Promo en cours, préparée pour les gabarits
 const seances = (brute.seances || [])
   .map((s) => ({ ...s, intervenants: s.intervenants || [], type: s.type || "marche" }))
@@ -56,13 +57,28 @@ seances.forEach((s) => {
   s.id = id;
   s.rang = marches.indexOf(s) + 1; // 0 si ce n'est pas une marche
 });
+// Escalier : les marches, et entre elles les paliers (événements hors programme), dans l'ordre des dates.
+// Un palier se tient à la hauteur de la marche qui le précède. Un événement après la finale rejoint « Et après ».
+const finale = marches.length ? jourDe(marches[marches.length - 1].debut) : "";
+const etages = [];
+const apres = seances.filter((s) => s.type === "apres");
+let niveau = 0;
+seances.forEach((s) => {
+  s.facultatif = String(s.facultatif) === "true";
+  if (s.type === "marche") { niveau = s.rang - 1; etages.push({ s, palier: false, niveau }); }
+  else if (s.type === "evenement") {
+    if (finale && jourDe(s.debut) > finale) apres.push(s);
+    else etages.push({ s, palier: true, niveau });
+  }
+});
 const promo = {
   id: site.promo_en_cours,
   ...brute,
   seances,
   marches,
+  etages,
   continues: seances.filter((s) => s.type === "continu"),
-  apres: seances.filter((s) => s.type === "apres"),
+  apres: apres.sort((a, b) => String(a.debut).localeCompare(String(b.debut))),
   // Équipe affichée sur l'accueil : celle choisie dans la promo, sinon toute l'équipe
   equipe: brute.equipe && brute.equipe.length ? site.equipe.filter((e) => brute.equipe.includes(e.nom)) : site.equipe,
   banniere: brute.banniere ? `/assets/promo/${brute.banniere.split("/").pop()}` : "",

@@ -33,6 +33,15 @@
     var ol = marches[0].parentNode, vue = prochaine || sommet;
     if (ol.scrollWidth > ol.clientWidth) ol.scrollLeft = Math.max(0, vue.offsetLeft - ol.offsetLeft - ol.clientWidth / 2 + vue.offsetWidth / 2);
 
+    // Paliers (événements hors programme) : même logique de date, sans grimpeur
+    var paliers = [].slice.call(document.querySelectorAll(".escalier .palier"));
+    var palierSuivant = null;
+    paliers.forEach(function (li) {
+      var e = etat(li.dataset.debut);
+      li.classList.add(e);
+      if (e !== "gravie" && !palierSuivant) palierSuivant = li;
+    });
+
     var bloc = document.getElementById("prochaine");
     if (bloc && prochaine) {
       var auJour = prochaine.classList.contains("aujourdhui");
@@ -41,6 +50,9 @@
       bloc.querySelector(".prochaine-titre").textContent = prochaine.dataset.titre;
       bloc.querySelector(".prochaine-anime").textContent = prochaine.dataset.anime ? "Animé par " + prochaine.dataset.anime : "";
       bloc.querySelector(".prochaine-carte").href = prochaine.dataset.url;
+      // Un événement hors programme tombe avant la prochaine marche : on le signale en second
+      if (palierSuivant && jour(palierSuivant.dataset.debut) < jour(prochaine.dataset.debut))
+        bloc.querySelector(".prochaine-aussi").textContent = "À noter aussi : " + palierSuivant.dataset.titre + ", " + palierSuivant.dataset.quand;
       bloc.hidden = false;
     }
   }

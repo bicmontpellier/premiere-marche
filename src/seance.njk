@@ -10,16 +10,18 @@ eleventyComputed:
 ---
 {%- set n = promo.marches | length -%}
 <article class="wrap seance" data-debut="{{ s.debut }}"{% if s.fin %} data-fin="{{ s.fin }}"{% endif %}>
-  <p class="fil"><a href="/">L'escalier</a> / {% if s.type == "marche" %}Marche {{ s.rang }} sur {{ n }}{% elif s.type == "continu" %}En continu{% else %}Après la finale{% endif %}</p>
+  <p class="fil"><a href="/">L'escalier</a> / {% if s.type == "marche" %}Marche {{ s.rang }} sur {{ n }}{% elif s.type == "continu" %}En continu{% elif s.type == "evenement" %}Événement hors programme{% else %}Après la finale{% endif %}</p>
   <header class="seance-tete">
     {% if s.type == "marche" %}<span class="seance-num" aria-hidden="true">{{ s.rang | deux }}</span>{% endif %}
     <div>
       <h1>{{ s.titre }}</h1>
+      {% if s.type == "evenement" or s.type == "apres" %}<p class="seance-type">Hors programme{% if s.facultatif %} · facultatif{% endif %}</p>{% endif %}
       <p class="seance-quand">
         {% if s.fin %}Du {{ s.debut | jour }} au {{ s.fin | jour }}{% else %}{{ s.debut | jour }}{% if s.debut | heure %}, {{ s.debut | heure }}{% endif %}{% endif %}
         <span class="marche-etat"></span>
       </p>
-      <p class="seance-lieu">{{ promo.lieu }}{% if s.salle or promo.salle %} · <b>Salle {{ s.salle or promo.salle }}</b>{% endif %}</p>
+      {% if s.type == "marche" or s.type == "continu" %}<p class="seance-lieu">{{ promo.lieu }}{% if s.salle or promo.salle %} · <b>Salle {{ s.salle or promo.salle }}</b>{% endif %}</p>
+      {% elif s.lieu or s.salle %}<p class="seance-lieu">{{ s.lieu }}{% if s.lieu and s.salle %} · {% endif %}{% if s.salle %}<b>{{ s.salle }}</b>{% endif %}</p>{% endif %}
     </div>
   </header>
 
@@ -39,8 +41,10 @@ eleventyComputed:
       <h2>Animé par</h2>
       <ul class="pastilles">{% for i in s.intervenants %}<li>{{ i | intervenant }}</li>{% endfor %}</ul>
       {% endif %}
+      {% if s.type == "marche" %}
       <h2>Rappel</h2>
       <p>Pensez à signer la feuille de présence. <a href="/engagement/">Pourquoi c'est important</a></p>
+      {% endif %}
     </aside>
   </div>
 

@@ -31,6 +31,7 @@ corps: accueil
     <span class="prochaine-date"></span>
     <span class="prochaine-titre"></span>
     <span class="prochaine-anime"></span>
+    <span class="prochaine-aussi"></span>
     <span class="prochaine-plus">Voir la séance →</span>
   </a>
 </section>
@@ -48,8 +49,20 @@ corps: accueil
   </div>
   <div class="escalier-zone">
   <ol class="escalier" style="--n:{{ n }}" data-escalier>
-    {%- for s in promo.marches %}
-    <li class="marche{% if loop.last %} sommet{% endif %}" style="--i:{{ loop.index0 }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}{% if s.salle or promo.salle %} · salle {{ s.salle or promo.salle }}{% endif %}" data-anime="{% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}">
+    {%- for e in promo.etages %}{% set s = e.s %}
+    {%- if e.palier %}
+    <li class="palier" style="--i:{{ e.niveau }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}">
+      <a class="palier-bloc" href="/seances/{{ s.id }}/">
+        <svg class="palier-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l8 8-8 8-8-8z"/></svg>
+        <span class="marche-quand"><time datetime="{{ s.debut }}">{{ s.debut | jourMarche }}</time></span>
+        <span class="palier-titre">{{ s.titre_court or s.titre }}</span>
+        {% if s.debut | heure %}<span class="marche-salle">{{ s.debut | heure }}{% if s.salle %} · {{ s.salle }}{% endif %}</span>{% endif %}
+        {% if s.facultatif %}<span class="palier-tag">Facultatif</span>{% endif %}
+        <span class="sr">Événement hors programme</span>
+      </a>
+    </li>
+    {%- else %}
+    <li class="marche{% if s.rang == promo.marches.length %} sommet{% endif %}" style="--i:{{ e.niveau }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}{% if s.salle or promo.salle %} · salle {{ s.salle or promo.salle }}{% endif %}" data-anime="{% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}">
       <a class="marche-bloc" href="/seances/{{ s.id }}/">
         <span class="marche-haut"><span class="marche-num" aria-hidden="true">{{ s.rang | deux }}</span><span class="marche-etat"></span></span>
         <span class="marche-txt">
@@ -59,8 +72,9 @@ corps: accueil
           {% if s.intervenants.length %}<span class="marche-qui" title="Animé par {% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}">{% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
         </span>
       </a>
-      {% if loop.last %}<svg class="fanion" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 48V2" stroke="currentColor" stroke-width="3"/><path class="fanion-tissu" d="M6 3h30l-8 9 8 9H6z"/></svg>{% endif %}
+      {% if s.rang == promo.marches.length %}<svg class="fanion" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 48V2" stroke="currentColor" stroke-width="3"/><path class="fanion-tissu" d="M6 3h30l-8 9 8 9H6z"/></svg>{% endif %}
     </li>
+    {%- endif %}
     {%- endfor %}
   </ol>
   </div>

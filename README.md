@@ -20,7 +20,18 @@ Administration : https://bicmontpellier.github.io/premiere-marche/admin/
 
 ## Escalier
 
-Les séances de type « marche » forment l'escalier, qui monte de gauche à droite ; la dernière est le sommet (finale). Les séances « en continu » (permanences) et « après la finale » apparaissent à côté. L'état des marches (gravie, aujourd'hui, prochaine) est calculé dans le navigateur à partir de la date du jour.
+Les séances de type « marche » forment l'escalier, qui monte de gauche à droite ; la dernière est le sommet (finale).
+
+Types de séance :
+
+| Type | Affichage |
+|---|---|
+| Marche | une marche numérotée de l'escalier |
+| Événement hors programme | un **palier** non numéroté, inséré à sa date entre deux marches (option « facultatif », lieu libre). Signalé en « À noter aussi » sous la prochaine marche s'il tombe avant. Daté après la finale, il passe dans « Et après » |
+| En continu | une note au-dessus de l'escalier (ex. permanences experts) |
+| Après la finale | une note « Et après » au-dessus de l'escalier |
+
+La feuille de présence n'est rappelée que sur les marches (ateliers cofinancés).
 
 Pour prévisualiser l'escalier à une autre date : ajouter `?date=2026-10-21` ou `#date-2026-10-21` à l'adresse.
 
