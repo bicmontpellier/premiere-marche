@@ -20,7 +20,7 @@ photo: /assets/img/halle-innovation.jpg
 - au [parking de la Mer](https://goo.gl/maps/ix44mnynCCkU99wc6) (quartier Odysseum), puis 10 minutes à pied ou le tram 1 jusqu'au terminus ;
 - au [parking de la Gare](https://goo.gl/maps/Cwy1GZvDa75MpFRt6).
 
-**À vélo** : vous pouvez accrocher votre vélo à l'arrière du bâtiment. Pendant le programme, l'[Atelier Vélo du Lab Mobilités urbaines](https://www.notion.so/atelier-velo/Lab-Mobilit-s-urbaines-480de4e4fce442ee8d51e89d30abbbe0) répare ou révise votre vélo au tarif école.
+**À vélo** : vous pouvez accrocher votre vélo à l'arrière du bâtiment. Pendant le programme, l'[Atelier Vélo du Lab Mobilités urbaines](https://bicmontpellier.github.io/lab-mobilites/atelier/) répare ou révise votre vélo au tarif école ([tarifs](https://bicmontpellier.github.io/lab-mobilites/tarifs/), [prendre rendez-vous](https://bicmontpellier.github.io/lab-mobilites/atelier/#rdv)).
 
 ## Le coworking
 
