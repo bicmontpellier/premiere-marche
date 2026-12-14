@@ -3,8 +3,8 @@ code: S4E1
 nom: À baptiser
 accroche: Le nom de la promo sera choisi par ses participants.
 banniere: ""
-couleur: "#1d3f8f"
-couleur_vive: "#f2b51d"
+couleur: "#b23c38"
+couleur_vive: "#f7a08a"
 debut: "2027-02-25"
 fin: "2027-04-22"
 lieu: Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier
@@ -14,7 +14,7 @@ seances:
   - titre: "Kick-off : proposition de valeur et posture entrepreneuriale"
     titre_court: Kick-off, posture et proposition de valeur
     type: marche
-    debut: "2027-02-25"
+    debut: "2027-02-25T09:00"
     intervenants: []
     objectifs: |
       - Lancement du programme
@@ -25,7 +25,7 @@ seances:
 
   - titre: Compréhension du marché
     type: marche
-    debut: "2027-03-04"
+    debut: "2027-03-04T09:30"
     intervenants: []
     objectifs: |
       - Les types d'études de marché
@@ -36,13 +36,13 @@ seances:
   - titre: L'IA pour réaliser son étude de marché
     titre_court: L'IA pour son étude de marché
     type: marche
-    debut: "2027-03-11"
+    debut: "2027-03-11T09:30"
     intervenants: []
 
   - titre: Le prévisionnel financier avec le Montpellier Business Plan
     titre_court: Prévisionnel financier (MBP)
     type: marche
-    debut: "2027-03-18"
+    debut: "2027-03-18T09:30"
     intervenants: []
     preparer: |
       Avoir créé un compte sur le Montpellier Business Plan et venir avec un ordinateur.
@@ -53,7 +53,7 @@ seances:
   - titre: Business model et proposition de valeur, version 2
     titre_court: Business model et proposition de valeur V2
     type: marche
-    debut: "2027-03-25"
+    debut: "2027-03-25T09:30"
     intervenants: []
     objectifs: |
       - Business model, version 2
@@ -62,7 +62,7 @@ seances:
 
   - titre: Retour terrain et business plan financier
     type: marche
-    debut: "2027-04-01"
+    debut: "2027-04-01T09:30"
     intervenants: [Coaching BIC]
     objectifs: |
       Atelier animé par le BIC :
@@ -73,17 +73,17 @@ seances:
   - titre: Stratégie de communication & construction du pitch
     titre_court: Stratégie de communication et pitch
     type: marche
-    debut: "2027-04-08"
+    debut: "2027-04-08T09:30"
     intervenants: []
 
   - titre: Répétition du pitch
     type: marche
-    debut: "2027-04-15"
+    debut: "2027-04-15T09:30"
     intervenants: []
     preparer: |
       Préparer son pitch et s'entraîner à tenir le temps !
 
   - titre: Finale !
     type: marche
-    debut: "2027-04-22"
+    debut: "2027-04-22T09:00"
     intervenants: []

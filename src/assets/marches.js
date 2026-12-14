@@ -1,14 +1,15 @@
 /* Escalier : marque les marches gravies, la marche du jour ou la prochaine, et place le grimpeur.
-   Pour prévisualiser à une autre date : ajouter ?date=2026-10-21 à l'adresse. */
+   Pour prévisualiser à une autre date : ajouter ?date=2026-10-21 (ou #date-2026-10-21) à l'adresse. */
 (function () {
-  var p = new URLSearchParams(location.search).get("date");
+  var h = location.hash.match(/^#date-(\d{4}-\d{2}-\d{2})$/);
+  var p = h ? h[1] : new URLSearchParams(location.search).get("date");
   var auj = /^\d{4}-\d{2}-\d{2}$/.test(p || "") ? p : (function () {
     var d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   })();
   var jour = function (s) { return (s || "").slice(0, 10); };
   var etat = function (debut) { var j = jour(debut); return j < auj ? "gravie" : j === auj ? "aujourdhui" : "avenir"; };
-  var libelles = { gravie: "Gravie", aujourdhui: "Aujourd'hui", prochaine: "Prochaine marche" };
+  var libelles = { gravie: "Gravie", aujourdhui: "Aujourd'hui", prochaine: "Prochaine" };
   var grimpeur = '<svg class="grimpeur" viewBox="0 0 30 44" aria-hidden="true"><circle cx="16" cy="6" r="5" fill="currentColor"/>' +
     '<path d="M15 12l-3 13 6 6-2 12M12 25l-8 6 0 8M14 15l9 4 4-6M14 15l-7 3-2 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -24,10 +25,13 @@
       if (badge && libelles[e]) badge.textContent = libelles[e];
     });
     var sommet = marches[marches.length - 1];
-    var cible = prochaine || sommet;
-    // Le grimpeur se tient sur la dernière marche gravie (au pied de la prochaine), ou au sommet une fois la finale passée
-    if (prochaine !== marches[0]) cible.insertAdjacentHTML("beforeend", grimpeur);
-    if (!prochaine) sommet.querySelector(".marche-etat").textContent = "Sommet atteint !";
+    // Le grimpeur se tient sur la dernière marche gravie, au pied de la prochaine (rien avant le départ)
+    var hote = prochaine ? prochaine.previousElementSibling : sommet;
+    if (hote) hote.insertAdjacentHTML("beforeend", grimpeur);
+    if (!prochaine) sommet.querySelector(".marche-etat").textContent = "Sommet !";
+    // Petit écran : l'escalier défile de côté, on l'ouvre sur la marche en cours
+    var ol = marches[0].parentNode, vue = prochaine || sommet;
+    if (ol.scrollWidth > ol.clientWidth) ol.scrollLeft = Math.max(0, vue.offsetLeft - ol.offsetLeft - ol.clientWidth / 2 + vue.offsetWidth / 2);
 
     var bloc = document.getElementById("prochaine");
     if (bloc && prochaine) {

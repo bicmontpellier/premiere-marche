@@ -35,17 +35,17 @@ corps: accueil
 </section>
 
 <section class="wrap bloc-escalier" aria-labelledby="t-escalier">
-  <div class="escalier-zone">
   <div class="escalier-tete">
     <h2 id="t-escalier">L'escalier</h2>
     <p>Une séance, une marche. On grimpe ensemble jusqu'à la finale.</p>
-    {% for s in promo.continues %}
-    <a class="note-continue" href="/seances/{{ s.id }}/"><b>En continu</b> du {{ s.debut | jourCourt }} au {{ s.fin | jourCourt }} : {{ s.titre_court or s.titre }}</a>
-    {% endfor %}
-    {% for s in promo.apres %}
-    <a class="note-continue apres" href="/seances/{{ s.id }}/"><b>Et après</b> {{ s.debut | jourCourt }} : {{ s.titre_court or s.titre }}</a>
-    {% endfor %}
+    {% if promo.continues.length or promo.apres.length %}
+    <div class="escalier-notes">
+      {% for s in promo.continues %}<a class="note-continue" href="/seances/{{ s.id }}/"><b>En continu</b> du {{ s.debut | jourCourt }} au {{ s.fin | jourCourt }} : {{ s.titre_court or s.titre }}</a>{% endfor %}
+      {% for s in promo.apres %}<a class="note-continue apres" href="/seances/{{ s.id }}/"><b>Et après</b> {{ s.debut | jourCourt }} : {{ s.titre_court or s.titre }}</a>{% endfor %}
+    </div>
+    {% endif %}
   </div>
+  <div class="escalier-zone">
   <ol class="escalier" style="--n:{{ n }}" data-escalier>
     {%- for s in promo.marches %}
     <li class="marche{% if loop.last %} sommet{% endif %}" style="--i:{{ loop.index0 }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}">
