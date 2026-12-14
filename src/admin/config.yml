@@ -34,7 +34,7 @@ collections:
     media_folder: /src/promos/img
     public_folder: ""
     fields:
-      - { name: identifiant, label: "Identifiant (nom du fichier)", widget: string, hint: "En minuscules, sans espace ni accent, ex. 2027-session-1. Ne plus le changer ensuite.", required: false }
+      - { name: identifiant, label: "Identifiant (nom du fichier)", widget: string, hint: "En minuscules, sans espace ni accent, ex. s4e2. Ne plus le changer ensuite.", required: false }
       - { name: code, label: "Code de session", widget: string, required: false, hint: "Ex. S4E1" }
       - { name: nom, label: "Nom de la promo", widget: string, hint: "« À baptiser » en attendant le vote de la promo." }
       - { name: accroche, label: Accroche, widget: string, required: false }
@@ -44,6 +44,7 @@ collections:
       - { name: debut, label: "Premier jour", widget: datetime, type: date, required: false }
       - { name: fin, label: "Dernier jour (finale)", widget: datetime, type: date, required: false }
       - { name: lieu, label: Lieu, widget: string, default: "Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier" }
+      - { name: equipe, label: "Équipe affichée pour cette promo", widget: list, required: false, hint: "Un nom par ligne, tel qu'écrit dans Réglages > Équipe. Vide : toute l'équipe." }
       - name: seances
         label: Séances
         label_singular: Séance
@@ -117,6 +118,17 @@ collections:
               - { name: role, label: Rôle, widget: string }
               - { name: email, label: Email, widget: string }
               - { name: tel, label: Téléphone, widget: string, required: false }
+          - name: intervenants_bic
+            label: "Coachs du BIC (initiales du calendrier)"
+            label_singular: Coach
+            widget: list
+            required: false
+            summary: "{{fields.initiales}} · {{fields.nom}}"
+            hint: "Non affichés dans l'équipe : servent à remplacer les initiales par le nom complet dans les séances."
+            fields:
+              - { name: initiales, label: Initiales, widget: string }
+              - { name: nom, label: Nom, widget: string }
+          - { name: annuaire_absent, label: "Message quand l'annuaire n'est pas encore prêt", widget: text, required: false }
           - name: ressources
             label: "Ressources utiles"
             label_singular: Ressource

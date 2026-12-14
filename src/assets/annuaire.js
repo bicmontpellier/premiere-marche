@@ -123,6 +123,11 @@
   });
   document.getElementById("verrouiller").addEventListener("click", function () { memo.ecrire(null); location.reload(); });
 
+  // Pas encore d'annuaire pour cette promo : on le dit sans afficher le formulaire
+  charger().then(function (env) {
+    if (env.absent) { form.hidden = true; document.getElementById("annuaire-absent").hidden = false; }
+  }).catch(function () {});
+
   // Déjà déverrouillé pendant cette session ?
   var garde = memo.lire();
   if (garde) {

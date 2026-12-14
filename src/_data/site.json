@@ -1,6 +1,6 @@
 {
   "titre": "Première Marche",
-  "promo_en_cours": "s3e3-olymbic",
+  "promo_en_cours": "s4e1",
   "indexable": false,
   "introduction": "Bienvenue ! Retrouvez ici toutes les infos clés du programme : le calendrier séance par séance, les infos pratiques et l'annuaire de votre promo.",
   "annuaire_intro": "Les projets de la promo et les coordonnées de leurs porteurs. Le mot de passe vous est communiqué au démarrage du programme : merci de ne pas le diffuser.",
@@ -30,7 +30,7 @@
       "nom": "Alexandra Leprince",
       "initiales": "AL",
       "role": "Assistante organisation",
-      "email": "alexandra.leprine@montpellier.fr",
+      "email": "alexandra.leprince@montpellier.fr",
       "tel": "04 67 14 53 35"
     }
   ],
@@ -65,5 +65,20 @@
       "type": "Podcast",
       "lien": "https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups"
     }
-  ]
+  ],
+  "intervenants_bic": [
+    {
+      "initiales": "GP",
+      "nom": "Grégory Peignon"
+    },
+    {
+      "initiales": "PGG",
+      "nom": "Pauline Grosset-Grange"
+    },
+    {
+      "initiales": "SV",
+      "nom": "Stéphanie Villaret"
+    }
+  ],
+  "annuaire_absent": "L'annuaire de la promo sera publié ici dès que les participants seront connus."
 }

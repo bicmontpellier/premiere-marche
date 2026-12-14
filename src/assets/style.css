@@ -62,6 +62,7 @@ nav.main a[aria-current="page"]{background:var(--encre);color:#fff}
 .hero-grille{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
 .kicker{font-weight:700;font-stretch:112%;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;color:var(--promo)}
 .hero h1{font-size:clamp(3rem,8.5vw,6.4rem);font-stretch:125%;font-weight:900;letter-spacing:-.03em;line-height:.92;margin:12px 0 14px;color:var(--promo)}
+.hero h1.nom-long{font-size:clamp(2.4rem,6vw,4.6rem)}
 .h1-petit{display:block;font-size:.3em;letter-spacing:.02em;font-weight:700;color:var(--encre);margin-bottom:.25em}
 .accroche{font-size:1.25rem;font-weight:500;font-style:italic;font-stretch:96%}
 .hero-faits{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 18px;padding:14px 0;border-block:1.5px solid var(--encre)}

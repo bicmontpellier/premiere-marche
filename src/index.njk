@@ -7,7 +7,7 @@ corps: accueil
   <div class="wrap hero-grille">
     <div class="hero-txt">
       <p class="kicker">Programme Première Marche{% if promo.code %} · Session {{ promo.code }}{% endif %}</p>
-      <h1><span class="h1-petit">Promo</span> {{ promo.nom }}</h1>
+      <h1{% if promo.nom.length > 8 %} class="nom-long"{% endif %}><span class="h1-petit">Promo</span> {{ promo.nom | replace(" ", " ") }}</h1>
       {% if promo.accroche %}<p class="accroche">{{ promo.accroche }}</p>{% endif %}
       <dl class="hero-faits">
         {% if promo.debut %}<div><dt>Dates</dt><dd>du {{ promo.debut | jourMois }} au {{ promo.fin | jourLong }}</dd></div>{% endif %}
@@ -81,7 +81,7 @@ corps: accueil
   <div>
     <h2 class="h-ligne">L'équipe</h2>
     <ul class="equipe">
-      {%- for p in site.equipe %}
+      {%- for p in promo.equipe %}
       <li>
         <b>{{ p.nom }}</b>
         <span class="equipe-role">{{ p.role }}</span>

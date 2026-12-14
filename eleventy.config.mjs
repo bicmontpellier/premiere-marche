@@ -63,6 +63,8 @@ const promo = {
   marches,
   continues: seances.filter((s) => s.type === "continu"),
   apres: seances.filter((s) => s.type === "apres"),
+  // Équipe affichée sur l'accueil : celle choisie dans la promo, sinon toute l'équipe
+  equipe: brute.equipe && brute.equipe.length ? site.equipe.filter((e) => brute.equipe.includes(e.nom)) : site.equipe,
   banniere: brute.banniere ? `/assets/promo/${brute.banniere.split("/").pop()}` : "",
 };
 
@@ -88,7 +90,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("heure", heure);
   eleventyConfig.addFilter("deux", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addFilter("intervenant", (code) => {
-    const p = site.equipe.find((e) => e.initiales && e.initiales === code);
+    const p = [...site.equipe, ...(site.intervenants_bic || [])].find((e) => e.initiales && e.initiales === code);
     return p ? p.nom : code;
   });
   eleventyConfig.addFilter("tel", (s) => "tel:" + String(s).replace(/[^\d+]/g, ""));

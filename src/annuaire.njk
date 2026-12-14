@@ -9,6 +9,7 @@ nonIndexable: true
   <h1>Annuaire de la promo {{ promo.nom }}</h1>
   <p class="chapo">{{ site.annuaire_intro }}</p>
 
+  <p class="encadre" id="annuaire-absent" hidden>{{ site.annuaire_absent }}</p>
   <form class="verrou-form" id="verrou" autocomplete="off">
     <svg class="verrou-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg>
     <label for="mdp">Mot de passe de la promo</label>
