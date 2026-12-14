@@ -84,12 +84,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("jour", (s) => fmt(s, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
   eleventyConfig.addFilter("jourLong", (s) => fmt(s, { day: "numeric", month: "long", year: "numeric" }));
   eleventyConfig.addFilter("jourMois", (s) => fmt(s, { day: "numeric", month: "long" }));
+  eleventyConfig.addFilter("jourMarche", (s) => fmt(s, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, ""));
   eleventyConfig.addFilter("jourCourt", (s) => fmt(s, { day: "numeric", month: "short" }).replace(".", ""));
   eleventyConfig.addFilter("jourNum", (s) => fmt(s, { day: "2-digit" }));
   eleventyConfig.addFilter("mois", (s) => fmt(s, { month: "short" }).replace(".", ""));
   eleventyConfig.addFilter("heure", heure);
   eleventyConfig.addFilter("deux", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addFilter("intervenant", (code) => {
+    const a = (brute.animateurs || []).find((e) => e.code === code);
+    if (a) return a.nom;
     const p = [...site.equipe, ...(site.intervenants_bic || [])].find((e) => e.initiales && e.initiales === code);
     return p ? p.nom : code;
   });

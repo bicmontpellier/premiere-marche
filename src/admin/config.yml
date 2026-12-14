@@ -44,6 +44,17 @@ collections:
       - { name: debut, label: "Premier jour", widget: datetime, type: date, required: false }
       - { name: fin, label: "Dernier jour (finale)", widget: datetime, type: date, required: false }
       - { name: lieu, label: Lieu, widget: string, default: "Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier" }
+      - { name: salle, label: "Salle par défaut", widget: string, required: false, hint: "Utilisée pour toutes les séances, sauf salle indiquée dans la séance." }
+      - name: animateurs
+        label: "Prestataires et animateurs"
+        label_singular: Animateur
+        widget: list
+        required: false
+        summary: "{{fields.code}} → {{fields.nom}}"
+        hint: "Le code est celui écrit dans « Animé par » des séances (ex. Presta A). Changer le nom ici le met à jour dans toutes les séances."
+        fields:
+          - { name: code, label: Code, widget: string }
+          - { name: nom, label: "Nom affiché", widget: string }
       - { name: equipe, label: "Équipe affichée pour cette promo", widget: list, required: false, hint: "Un nom par ligne, tel qu'écrit dans Réglages > Équipe. Vide : toute l'équipe." }
       - name: seances
         label: Séances
@@ -64,8 +75,8 @@ collections:
               - { value: apres, label: "Après la finale" }
           - { name: debut, label: "Date et heure", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", hint: "Heure de Montpellier." }
           - { name: fin, label: "Fin (séances en continu)", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", required: false }
-          - { name: salle, label: Salle, widget: string, required: false }
-          - { name: intervenants, label: Intervenants, widget: list, required: false, hint: "Un nom par ligne. Les initiales de l'équipe (RL, LG, AL) sont remplacées par le nom complet." }
+          - { name: salle, label: "Salle (si différente de la salle par défaut)", widget: string, required: false }
+          - { name: intervenants, label: "Animé par", widget: list, required: false, hint: "Un nom ou un code par ligne. Initiales de l'équipe (RL, AL…) et codes des prestataires (Presta A…) sont remplacés par le nom complet." }
           - { name: objectifs, label: Objectifs, widget: markdown, required: false }
           - { name: preparer, label: "À préparer", widget: markdown, required: false }
           - { name: outils, label: "Outils et liens", widget: markdown, required: false }

@@ -8,6 +8,12 @@ couleur_vive: "#f7a08a"
 debut: "2027-02-25"
 fin: "2027-04-22"
 lieu: Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier
+# Salle de toutes les séances, sauf indication contraire dans la séance
+salle: C123
+# Noms affichés pour les codes utilisés dans « Animé par » : à compléter quand les prestataires seront retenus
+animateurs:
+  - { code: Presta A, nom: Prestataire A }
+  - { code: Presta B, nom: Prestataire B }
 # Personnes de l'équipe affichées sur l'accueil pour cette promo (noms de Réglages > Équipe). Vide : toute l'équipe.
 equipe: [BIC de Montpellier, Romain Lotoux, Alexandra Leprince]
 seances:
@@ -15,7 +21,7 @@ seances:
     titre_court: Kick-off, posture et proposition de valeur
     type: marche
     debut: "2027-02-25T09:00"
-    intervenants: []
+    intervenants: [Presta A, RL, AL, MM]
     objectifs: |
       - Lancement du programme
       - Proposition de valeur
@@ -26,7 +32,7 @@ seances:
   - titre: Compréhension du marché
     type: marche
     debut: "2027-03-04T09:30"
-    intervenants: []
+    intervenants: [Presta A]
     objectifs: |
       - Les types d'études de marché
       - Persona
@@ -37,13 +43,13 @@ seances:
     titre_court: L'IA pour son étude de marché
     type: marche
     debut: "2027-03-11T09:30"
-    intervenants: []
+    intervenants: [Presta B]
 
   - titre: Le prévisionnel financier avec le Montpellier Business Plan
     titre_court: Prévisionnel financier (MBP)
     type: marche
     debut: "2027-03-18T09:30"
-    intervenants: []
+    intervenants: [RL]
     preparer: |
       Avoir créé un compte sur le Montpellier Business Plan et venir avec un ordinateur.
     outils: |
@@ -54,7 +60,7 @@ seances:
     titre_court: Business model et proposition de valeur V2
     type: marche
     debut: "2027-03-25T09:30"
-    intervenants: []
+    intervenants: [Presta A]
     objectifs: |
       - Business model, version 2
       - Proposition de valeur, version 2
@@ -63,10 +69,9 @@ seances:
   - titre: Retour terrain et business plan financier
     type: marche
     debut: "2027-04-01T09:30"
-    intervenants: [Coaching BIC]
+    salle: C123 et C124
+    intervenants: [Équipe du BIC]
     objectifs: |
-      Atelier animé par le BIC :
-
       - Retour sur l'enquête terrain
       - Retour sur le business plan financier
 
@@ -74,16 +79,16 @@ seances:
     titre_court: Stratégie de communication et pitch
     type: marche
     debut: "2027-04-08T09:30"
-    intervenants: []
+    intervenants: [Presta A]
 
   - titre: Répétition du pitch
     type: marche
     debut: "2027-04-15T09:30"
-    intervenants: []
+    intervenants: [Presta A]
     preparer: |
       Préparer son pitch et s'entraîner à tenir le temps !
 
   - titre: Finale !
     type: marche
     debut: "2027-04-22T09:00"
-    intervenants: []
+    intervenants: [Équipe du BIC, Jury externe]

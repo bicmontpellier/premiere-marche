@@ -81,10 +81,12 @@ nav.main a[aria-current="page"]{background:var(--encre);color:#fff}
 /* Prochaine marche (remplie par marches.js) */
 .prochaine{margin-bottom:8px}
 .prochaine-label{font-weight:800;font-stretch:115%;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:8px}
-.prochaine-carte{display:grid;grid-template-columns:auto 1fr auto;gap:6px 22px;align-items:center;background:var(--encre);color:#fff;text-decoration:none;padding:18px 22px;border-radius:var(--r);border-left:10px solid var(--promo-vif)}
+.prochaine-carte{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:6px 22px;align-items:center;background:var(--encre);color:#fff;text-decoration:none;padding:18px 22px;border-radius:var(--r);border-left:10px solid var(--promo-vif)}
 .prochaine-carte:hover{color:#fff;background:color-mix(in srgb,var(--encre) 88%,var(--promo))}
 .prochaine-date{font-weight:700;color:var(--promo-vif);font-stretch:110%}
 .prochaine-titre{font-weight:800;font-stretch:112%;font-size:1.2rem;line-height:1.2}
+.prochaine-anime{grid-column:2;font-size:.9rem;color:#c9cde0;margin-top:-4px}
+.prochaine-anime:empty{display:none}
 .prochaine-plus{font-weight:600;font-size:.9rem;opacity:.85;white-space:nowrap}
 
 /* L'escalier : il monte de gauche à droite, posé sur un papier quadrillé (le plan de trajectoire de la plaquette des programmes). */
@@ -101,17 +103,20 @@ nav.main a[aria-current="page"]{background:var(--encre);color:#fff}
 .escalier-zone{position:relative;margin-top:14px;
   background-image:linear-gradient(color-mix(in srgb,var(--promo) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--promo) 9%,transparent) 1px,transparent 1px);
   background-size:22px 22px;background-position:-1px -1px}
-.escalier{--bloc:186px;--rise:26px;list-style:none;margin:0;padding:64px 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(118px,1fr));align-items:end;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.escalier{--bloc:196px;--rise:26px;list-style:none;margin:0;padding:64px 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(118px,1fr));align-items:end;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
 .marche{--fond:var(--surface);--masse:var(--promo-pale);--nez:var(--promo-moyen);--txt:var(--encre);--sous:var(--doux);
   position:relative;display:flex;flex-direction:column;scroll-snap-align:center}
 .marche::after{content:"";height:calc(var(--i) * var(--rise));background:var(--masse);border-left:2px solid var(--nez)}
 .marche-bloc{height:var(--bloc);display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;text-decoration:none;color:var(--txt);
   background:var(--fond);border-top:5px solid var(--nez);border-left:2px solid var(--nez);position:relative;z-index:1;overflow:hidden;transition:transform .15s ease}
 .marche-bloc:hover{color:var(--txt);transform:translateY(-4px)}
+.marche-haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 6px}
+.marche.prochaine .marche-etat{display:none}
 .marche-num{font-size:2.1rem;font-weight:900;font-stretch:125%;line-height:1;color:var(--nez);font-variant-numeric:tabular-nums}
 .marche-txt{display:grid;gap:3px;min-width:0}
 .marche-quand{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-stretch:92%;color:var(--sous);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .marche-titre{font-weight:750;font-stretch:96%;line-height:1.18;font-size:.92rem;hyphens:auto;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.marche-salle{font-size:.74rem;font-weight:700;color:var(--sous)}
 .marche-qui{font-size:.78rem;color:var(--sous);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .marche-etat:empty{display:none}
 .marche-etat{font-size:.64rem;letter-spacing:.05em;padding:1px 6px;border-radius:20px;background:var(--encre);color:#fff;white-space:nowrap}
@@ -255,6 +260,7 @@ nav.main a[aria-current="page"]{background:var(--encre);color:#fff}
   nav.main{margin-left:0;width:100%;flex-wrap:wrap}
   nav.main a{padding:6px 9px;font-size:.9rem}
   .prochaine-carte{grid-template-columns:1fr}
+  .prochaine-anime{grid-column:auto;margin:0}
   .seance-tete{flex-direction:column;gap:10px}
   .seance-nav{grid-template-columns:1fr}
   .nav-suiv{text-align:left}

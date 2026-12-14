@@ -39,6 +39,7 @@
       bloc.querySelector(".prochaine-label").textContent = auJour ? "Aujourd'hui" : (prochaine === marches[0] ? "Premier rendez-vous" : "Prochaine marche");
       bloc.querySelector(".prochaine-date").textContent = prochaine.dataset.quand;
       bloc.querySelector(".prochaine-titre").textContent = prochaine.dataset.titre;
+      bloc.querySelector(".prochaine-anime").textContent = prochaine.dataset.anime ? "Animé par " + prochaine.dataset.anime : "";
       bloc.querySelector(".prochaine-carte").href = prochaine.dataset.url;
       bloc.hidden = false;
     }
