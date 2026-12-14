@@ -21,7 +21,8 @@ seances:
     titre_court: Kick-off, posture et proposition de valeur
     type: marche
     debut: "2027-02-25T09:00"
-    intervenants: [Presta A, RL, AL, MM]
+    accueil: [AL, RL]
+    intervenants: [Presta A]
     objectifs: |
       - Lancement du programme
       - Proposition de valeur

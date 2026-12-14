@@ -76,6 +76,7 @@ collections:
           - { name: debut, label: "Date et heure", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", hint: "Heure de Montpellier." }
           - { name: fin, label: "Fin (séances en continu)", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", required: false }
           - { name: salle, label: "Salle (si différente de la salle par défaut)", widget: string, required: false }
+          - { name: accueil, label: "Accueil et introduction", widget: list, required: false, hint: "Facultatif : qui accueille et introduit la séance avant l'animateur (initiales ou noms)." }
           - { name: intervenants, label: "Animé par", widget: list, required: false, hint: "Un nom ou un code par ligne. Initiales de l'équipe (RL, AL…) et codes des prestataires (Presta A…) sont remplacés par le nom complet." }
           - { name: objectifs, label: Objectifs, widget: markdown, required: false }
           - { name: preparer, label: "À préparer", widget: markdown, required: false }

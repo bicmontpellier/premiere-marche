@@ -31,6 +31,10 @@ eleventyComputed:
       {% if not s.objectifs and not s.preparer and not s.outils %}<p class="discret">Le programme détaillé de cette séance sera précisé par l'équipe.</p>{% endif %}
     </div>
     <aside class="seance-cote">
+      {% if s.accueil and s.accueil.length %}
+      <h2>Accueil et introduction</h2>
+      <ul class="pastilles">{% for i in s.accueil %}<li>{{ i | intervenant }}</li>{% endfor %}</ul>
+      {% endif %}
       {% if s.intervenants.length %}
       <h2>Animé par</h2>
       <ul class="pastilles">{% for i in s.intervenants %}<li>{{ i | intervenant }}</li>{% endfor %}</ul>
