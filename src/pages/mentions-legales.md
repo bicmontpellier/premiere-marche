@@ -19,7 +19,7 @@ GitHub Pages, service de GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisc
 
 L'annuaire contient les coordonnées que les porteurs de projet ont communiquées au BIC pour la durée du programme. Il est chiffré : seule la saisie du mot de passe de la promo, remis aux participants et aux intervenants, permet de l'afficher. Il disparaît du site dès que la promo suivante prend le relais.
 
-Pour faire modifier ou retirer vos informations : [bic@montpellier3m.fr](mailto:bic@montpellier3m.fr).
+Pour faire modifier ou retirer vos informations : [bic@montpellier.fr](mailto:bic@montpellier.fr).
 
 ## Cofinancement
 
