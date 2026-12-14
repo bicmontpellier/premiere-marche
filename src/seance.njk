@@ -27,9 +27,9 @@ eleventyComputed:
 
   <div class="seance-grille">
     <div class="seance-corps">
+      {% if s.preparer %}<section class="a-preparer"><h2>À préparer avant la séance</h2><div class="prose">{{ s.preparer | md | safe }}</div></section>{% endif %}
       {% if s.objectifs %}<section><h2>Objectifs</h2><div class="prose">{{ s.objectifs | md | safe }}</div></section>{% endif %}
-      {% if s.preparer %}<section class="a-preparer"><h2>À préparer</h2><div class="prose">{{ s.preparer | md | safe }}</div></section>{% endif %}
-      {% if s.outils %}<section><h2>Outils et liens</h2><div class="prose">{{ s.outils | md | safe }}</div></section>{% endif %}
+      {% if s.outils %}<section><h2>Ressources et liens utiles</h2><div class="prose">{{ s.outils | md | safe }}</div></section>{% endif %}
       {% if not s.objectifs and not s.preparer and not s.outils %}<p class="discret">Le programme détaillé de cette séance sera précisé par l'équipe.</p>{% endif %}
     </div>
     <aside class="seance-cote">

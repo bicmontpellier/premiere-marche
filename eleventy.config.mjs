@@ -97,6 +97,9 @@ export default function (eleventyConfig) {
   eleventyConfig.ignores.add("src/promos/**");
 
   eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
+  // Texte brut d'un champ Markdown (pour les résumés sur l'accueil)
+  eleventyConfig.addFilter("texte", (s) => (s ? md.render(String(s)).replace(/<\/li>/g, " · ").replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").replace(/\s*·\s*$/, "").replace(/\s+([,.])/g, "$1").trim() : ""));
   eleventyConfig.addFilter("jour", (s) => fmt(s, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
   eleventyConfig.addFilter("jourLong", (s) => fmt(s, { day: "numeric", month: "long", year: "numeric" }));
   eleventyConfig.addFilter("jourMois", (s) => fmt(s, { day: "numeric", month: "long" }));

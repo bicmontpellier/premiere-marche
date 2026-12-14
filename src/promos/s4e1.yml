@@ -29,6 +29,26 @@ seances:
       - Posture entrepreneuriale
       - Mission
       - Premiers éléments du business model
+    outils: |
+      **Podcast du BIC** : [Passe-moi le BIC](https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups)
+
+      - [Startup : comment choisir ses co-fondateurs ou co-fondatrices ?](https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups/startup-comment-choisir-ses-associes)
+      - [Entreprendre en couple : vrai défi ou véritable chance pour une startup ?](https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups/entreprendre-en-couple-vrai-defi-ou-veritable-chance-pour-une-startup)
+
+      **Trouver un associé** : [cofondateur.fr](https://www.cofondateur.fr/), [massocier.fr](https://massocier.fr/), [Tandem (Les Deeptech)](https://www.lesdeeptech.fr/tandem/)
+
+      **Parcours d'entrepreneurs**
+
+      - [Loïc Soubeyrand (Swile, Teads)](https://www.youtube.com/playlist?list=PLNjyGbqDr1jvucouX9cWFAw3mjK2iMwFE)
+      - [Julie Chapon (Yuka)](https://www.youtube.com/watch?v=V0F-I898hbc)
+      - Les pionniers chez Fred Mazzella
+      - [Le Gratin, Pauline Laigneau](https://paulinelaigneau.com/podcasts/)
+      - [Génération Do It Yourself](https://www.gdiy.fr/)
+
+      **Livres**
+
+      - *The Hard Thing about Hard Things* de Ben Horowitz ([version traduite : *Hard Things, entreprendre dans l'incertitude*](https://www.amazon.fr/gp/product/B07GZ5R5QZ))
+      - [Sélection de livres sur l'entrepreneuriat (Maddyness)](https://www.maddyness.com/2020/10/21/entrepreneuriat-livre-backpack/)
 
   - titre: Compréhension du marché
     type: marche
@@ -39,6 +59,10 @@ seances:
       - Persona
       - Chaîne de valeur
       - Préparation de l'enquête terrain
+    outils: |
+      **Outils de sondage** : [Eval&Go](https://www.evalandgo.com/fr/), [Typeform](https://www.typeform.com/fr/), [SurveyMonkey](https://fr.surveymonkey.com/)
+
+      **Fichiers d'entreprises** : [societe.com](https://www.societe.com/), [Infogreffe](https://www.infogreffe.fr/), [Pappers](https://www.pappers.fr/)
 
   - titre: L'IA pour réaliser son étude de marché
     titre_court: L'IA pour son étude de marché
@@ -75,6 +99,11 @@ seances:
     objectifs: |
       - Retour sur l'enquête terrain
       - Retour sur le business plan financier
+    preparer: |
+      - Avoir les premières données chiffrées du marché (TAM, SAM, SOM)
+      - Se positionner par rapport à la concurrence
+      - Définir ses personae
+      - Avoir échangé avec ses futurs clients sur le terrain
 
   - titre: Stratégie de communication & construction du pitch
     titre_court: Stratégie de communication et pitch

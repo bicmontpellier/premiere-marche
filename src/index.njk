@@ -31,6 +31,7 @@ corps: accueil
     <span class="prochaine-date"></span>
     <span class="prochaine-titre"></span>
     <span class="prochaine-anime"></span>
+    <span class="prochaine-prepa"></span>
     <span class="prochaine-aussi"></span>
     <span class="prochaine-plus">Voir la séance →</span>
   </a>
@@ -62,9 +63,10 @@ corps: accueil
       </a>
     </li>
     {%- else %}
-    <li class="marche{% if s.rang == promo.marches.length %} sommet{% endif %}" style="--i:{{ e.niveau }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}{% if s.salle or promo.salle %} · salle {{ s.salle or promo.salle }}{% endif %}" data-anime="{% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}">
+    <li class="marche{% if s.rang == promo.marches.length %} sommet{% endif %}" style="--i:{{ e.niveau }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}{% if s.salle or promo.salle %} · salle {{ s.salle or promo.salle }}{% endif %}" data-anime="{% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}" data-prepa="{{ s.preparer | texte }}" data-outils="{{ 'oui' if s.outils else '' }}">
       <a class="marche-bloc" href="/seances/{{ s.id }}/">
         <span class="marche-haut"><span class="marche-num" aria-hidden="true">{{ s.rang | deux }}</span><span class="marche-etat"></span></span>
+        {% if s.preparer or s.outils %}<span class="marche-plus">{% if s.preparer %}<span class="pastille-prep">À préparer</span>{% endif %}{% if s.outils %}<span class="pastille-outils" title="Ressources et liens sur la page de la séance">Ressources</span>{% endif %}</span>{% endif %}
         <span class="marche-txt">
           <span class="marche-quand"><time datetime="{{ s.debut }}">{{ s.debut | jourMarche }}</time></span>
           <span class="marche-titre">{{ s.titre_court or s.titre }}</span>

@@ -49,6 +49,9 @@
       bloc.querySelector(".prochaine-date").textContent = prochaine.dataset.quand;
       bloc.querySelector(".prochaine-titre").textContent = prochaine.dataset.titre;
       bloc.querySelector(".prochaine-anime").textContent = prochaine.dataset.anime ? "Animé par " + prochaine.dataset.anime : "";
+      var prepa = prochaine.dataset.prepa, outils = prochaine.dataset.outils;
+      bloc.querySelector(".prochaine-prepa").textContent = prepa ? "À préparer : " + prepa + (outils ? " (ressources et liens sur la page de la séance)" : "")
+        : outils ? "Ressources et liens à consulter sur la page de la séance" : "";
       bloc.querySelector(".prochaine-carte").href = prochaine.dataset.url;
       // Un événement hors programme tombe avant la prochaine marche : on le signale en second
       if (palierSuivant && jour(palierSuivant.dataset.debut) < jour(prochaine.dataset.debut))
