@@ -93,3 +93,13 @@ seances:
     type: marche
     debut: "2027-04-22T09:00"
     intervenants: [Équipe du BIC, Jury externe]
+
+  - titre: Permanences experts
+    type: continu
+    debut: "2027-02-25T09:30"
+    fin: "2027-04-22T09:00"
+    intervenants: []
+    objectifs: |
+      Pendant toute la durée du programme, vous pouvez rencontrer les experts du BIC lors de leurs permanences.
+    outils: |
+      - [Permanences experts du BIC](https://www.bic-montpellier.com/permanences-experts-du-bic-1)
