@@ -20,7 +20,7 @@
       <span class="brand-txt"><span class="mark">Première Marche</span><small>{% if promo.nom %}Promo {{ promo.nom }}{% endif %}{% if promo.code %} · {{ promo.code }}{% endif %}</small></span>
     </a>
     <nav class="main" aria-label="Menu principal">
-      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>L'escalier</a>
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Accueil</a>
       {%- for p in collections.pages %}{% if not p.data.horsMenu %}
       <a href="{{ p.url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.data.menu or p.data.title }}</a>
       {%- endif %}{% endfor %}

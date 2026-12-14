@@ -70,8 +70,8 @@ collections:
             widget: select
             default: marche
             options:
-              - { value: marche, label: "Marche (séance de l'escalier)" }
-              - { value: evenement, label: "Événement hors programme (palier dans l'escalier)" }
+              - { value: marche, label: "Atelier (une marche du parcours)" }
+              - { value: evenement, label: "Événement hors programme (palier entre deux marches)" }
               - { value: continu, label: "En continu (sur une période)" }
               - { value: apres, label: "Après la finale" }
           - { name: debut, label: "Date et heure", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", hint: "Heure de Montpellier." }

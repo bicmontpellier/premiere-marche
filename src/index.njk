@@ -38,8 +38,8 @@ corps: accueil
 
 <section class="wrap bloc-escalier" aria-labelledby="t-escalier">
   <div class="escalier-tete">
-    <h2 id="t-escalier">L'escalier</h2>
-    <p>Une séance, une marche. On grimpe ensemble jusqu'à la finale.</p>
+    <h2 id="t-escalier">Le parcours</h2>
+    <p>{{ n }} ateliers, une marche après l'autre jusqu'à la finale.</p>
     {% if promo.continues.length or promo.apres.length %}
     <div class="escalier-notes">
       {% for s in promo.continues %}<a class="note-continue" href="/seances/{{ s.id }}/"><b>En continu</b> du {{ s.debut | jourCourt }} au {{ s.fin | jourCourt }} : {{ s.titre_court or s.titre }}</a>{% endfor %}
@@ -82,7 +82,7 @@ corps: accueil
 </section>
 {% else %}
 <section class="wrap bloc-escalier vide">
-  <h2>L'escalier se construit</h2>
+  <h2>Le parcours se construit</h2>
   <p>Le calendrier de la promo sera publié ici avant le démarrage du programme.</p>
 </section>
 {% endif %}

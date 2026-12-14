@@ -10,7 +10,7 @@ eleventyComputed:
 ---
 {%- set n = promo.marches | length -%}
 <article class="wrap seance" data-debut="{{ s.debut }}"{% if s.fin %} data-fin="{{ s.fin }}"{% endif %}>
-  <p class="fil"><a href="/">L'escalier</a> / {% if s.type == "marche" %}Marche {{ s.rang }} sur {{ n }}{% elif s.type == "continu" %}En continu{% elif s.type == "evenement" %}Événement hors programme{% else %}Après la finale{% endif %}</p>
+  <p class="fil"><a href="/">Accueil</a> / {% if s.type == "marche" %}Marche {{ s.rang }} sur {{ n }}{% elif s.type == "continu" %}En continu{% elif s.type == "evenement" %}Événement hors programme{% else %}Après la finale{% endif %}</p>
   <header class="seance-tete">
     {% if s.type == "marche" %}<span class="seance-num" aria-hidden="true">{{ s.rang | deux }}</span>{% endif %}
     <div>

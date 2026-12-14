@@ -20,7 +20,7 @@ Administration : https://bicmontpellier.github.io/premiere-marche/admin/
 
 ## Escalier
 
-Les séances de type « marche » forment l'escalier, qui monte de gauche à droite ; la dernière est le sommet (finale).
+Les séances de type « marche » (ateliers) forment le parcours en marches, qui monte de gauche à droite ; la dernière est le sommet (finale).
 
 Types de séance :
 
