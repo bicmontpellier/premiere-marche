@@ -1,0 +1,128 @@
+# Interface d'administration (Sveltia CMS) du site Première Marche.
+# Connexion : « Sign In Using Access Token » avec une clé fine-grained personnelle limitée à ce dépôt (Contents : read and write).
+# L'annuaire (coordonnées des porteurs) ne se modifie PAS ici : il vit dans le dépôt privé bicmontpellier/premiere-marche-contacts.
+backend:
+  name: github
+  repo: bicmontpellier/premiere-marche
+  branch: main
+  commit_messages:
+    create: "Ajout : {{slug}}"
+    update: "Mise à jour : {{slug}}"
+    delete: "Suppression : {{slug}}"
+    uploadMedia: "Fichier ajouté : {{path}}"
+    deleteMedia: "Fichier supprimé : {{path}}"
+
+site_url: https://bicmontpellier.github.io/premiere-marche/
+display_url: https://bicmontpellier.github.io/premiere-marche/
+locale: fr
+
+media_folder: src/assets/img
+public_folder: /assets/img
+
+collections:
+  - name: promos
+    label: Promos
+    label_singular: Promo
+    description: "Une fiche par promo. Seule la promo choisie dans Réglages est publiée : les autres restent archivées ici, invisibles sur le site. Nouvelle session : dupliquer la promo précédente, la renommer, vider les séances."
+    folder: src/promos
+    extension: yml
+    format: yml
+    create: true
+    slug: "{{identifiant}}"
+    identifier_field: nom
+    summary: "{{code}} · {{nom}}"
+    media_folder: /src/promos/img
+    public_folder: ""
+    fields:
+      - { name: identifiant, label: "Identifiant (nom du fichier)", widget: string, hint: "En minuscules, sans espace ni accent, ex. 2027-session-1. Ne plus le changer ensuite.", required: false }
+      - { name: code, label: "Code de session", widget: string, required: false, hint: "Ex. S4E1" }
+      - { name: nom, label: "Nom de la promo", widget: string, hint: "« À baptiser » en attendant le vote de la promo." }
+      - { name: accroche, label: Accroche, widget: string, required: false }
+      - { name: banniere, label: Bannière, widget: image, required: false, hint: "Format paysage 3:2 conseillé." }
+      - { name: couleur, label: "Couleur principale", widget: color, default: "#1d3f8f" }
+      - { name: couleur_vive, label: "Couleur vive (marche en cours, nez de marche)", widget: color, default: "#f2b51d" }
+      - { name: debut, label: "Premier jour", widget: datetime, type: date, required: false }
+      - { name: fin, label: "Dernier jour (finale)", widget: datetime, type: date, required: false }
+      - { name: lieu, label: Lieu, widget: string, default: "Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier" }
+      - name: seances
+        label: Séances
+        label_singular: Séance
+        widget: list
+        required: false
+        summary: "{{fields.debut}} · {{fields.titre}}"
+        fields:
+          - { name: titre, label: Titre, widget: string }
+          - { name: titre_court, label: "Titre court (escalier)", widget: string, required: false, hint: "Facultatif. Sert aussi à l'adresse de la page." }
+          - name: type
+            label: Type
+            widget: select
+            default: marche
+            options:
+              - { value: marche, label: "Marche (séance de l'escalier)" }
+              - { value: continu, label: "En continu (sur une période)" }
+              - { value: apres, label: "Après la finale" }
+          - { name: debut, label: "Date et heure", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", hint: "Heure de Montpellier." }
+          - { name: fin, label: "Fin (séances en continu)", widget: datetime, type: datetime-local, format: "YYYY-MM-DDTHH:mm", required: false }
+          - { name: salle, label: Salle, widget: string, required: false }
+          - { name: intervenants, label: Intervenants, widget: list, required: false, hint: "Un nom par ligne. Les initiales de l'équipe (RL, LG, AL) sont remplacées par le nom complet." }
+          - { name: objectifs, label: Objectifs, widget: markdown, required: false }
+          - { name: preparer, label: "À préparer", widget: markdown, required: false }
+          - { name: outils, label: "Outils et liens", widget: markdown, required: false }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/pages
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [ordre, title]
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: menu, label: "Nom dans le menu", widget: string, required: false }
+      - { name: resume, label: "Chapô", widget: string, required: false }
+      - { name: permalink, label: "Adresse", widget: string, hint: "Ex. /infos-pratiques/ : ne pas changer une fois publiée." }
+      - { name: ordre, label: "Ordre dans le menu", widget: number, value_type: int, default: 50 }
+      - { name: horsMenu, label: "Masquer du menu", widget: boolean, default: false }
+      - { name: photo, label: "Photo d'en-tête", widget: image, required: false }
+      - { name: body, label: Texte, widget: markdown, hint: "Encadré : une citation qui commence par **Important :**" }
+
+  - name: reglages
+    label: Réglages
+    files:
+      - name: site
+        label: "Promo en cours, équipe, ressources"
+        file: src/_data/site.json
+        fields:
+          - { name: titre, label: "Titre du site", widget: hidden, default: "Première Marche" }
+          - name: promo_en_cours
+            label: "Promo en cours (seule promo publiée)"
+            widget: relation
+            collection: promos
+            value_field: "{{slug}}"
+            search_fields: [nom, code]
+            display_fields: ["{{code}} · {{nom}}"]
+            hint: "Changer ici bascule tout le site (calendrier, bannière, annuaire) sur une autre promo."
+          - { name: indexable, label: "Autoriser les moteurs de recherche", widget: boolean, default: false }
+          - { name: introduction, label: "Texte d'accueil", widget: text }
+          - { name: annuaire_intro, label: "Texte de la page Annuaire", widget: text }
+          - name: equipe
+            label: Équipe
+            label_singular: Personne
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: initiales, label: "Initiales (calendrier)", widget: string, required: false }
+              - { name: role, label: Rôle, widget: string }
+              - { name: email, label: Email, widget: string }
+              - { name: tel, label: Téléphone, widget: string, required: false }
+          - name: ressources
+            label: "Ressources utiles"
+            label_singular: Ressource
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: type, label: Type, widget: string }
+              - { name: lien, label: Lien, widget: string }

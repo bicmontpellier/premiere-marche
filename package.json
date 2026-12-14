@@ -1,0 +1,16 @@
+{
+  "name": "site-premiere-marche",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site de la promo en cours du programme Première Marche (Montpellier BIC)",
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\" && eleventy && node scripts/chiffrer-annuaire.mjs",
+    "start": "eleventy --serve"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "js-yaml": "4.1.0",
+    "markdown-it": "14.1.0"
+  }
+}

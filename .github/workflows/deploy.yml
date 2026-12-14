@@ -1,0 +1,59 @@
+# Construit le site et le publie sur GitHub Pages à chaque modification de la branche main
+# (y compris depuis l'interface d'administration), et sur demande du dépôt privé de l'annuaire.
+#
+# Secrets à créer dans ce dépôt (Settings > Secrets and variables > Actions) :
+#   ANNUAIRE_MOT_DE_PASSE  mot de passe de la promo en cours (un par promo, à changer à chaque session)
+#   CONTACTS_TOKEN         clé fine-grained en lecture seule sur bicmontpellier/premiere-marche-contacts (Contents : read)
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [annuaire-modifie]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer l'annuaire (dépôt privé)
+        uses: actions/checkout@v4
+        with:
+          repository: bicmontpellier/premiere-marche-contacts
+          token: ${{ secrets.CONTACTS_TOKEN }}
+          path: contacts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construire et chiffrer l'annuaire
+        run: npm run build
+        env:
+          ANNUAIRE_MOT_DE_PASSE: ${{ secrets.ANNUAIRE_MOT_DE_PASSE }}
+          CONTACTS_DIR: contacts
+      - name: Supprimer la copie en clair de l'annuaire
+        run: rm -rf contacts
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

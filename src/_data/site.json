@@ -1,0 +1,69 @@
+{
+  "titre": "Première Marche",
+  "promo_en_cours": "s3e3-olymbic",
+  "indexable": false,
+  "introduction": "Bienvenue ! Retrouvez ici toutes les infos clés du programme : le calendrier séance par séance, les infos pratiques et l'annuaire de votre promo.",
+  "annuaire_intro": "Les projets de la promo et les coordonnées de leurs porteurs. Le mot de passe vous est communiqué au démarrage du programme : merci de ne pas le diffuser.",
+  "equipe": [
+    {
+      "nom": "BIC de Montpellier",
+      "initiales": "",
+      "role": "Organisateur",
+      "email": "bic@montpellier3m.fr",
+      "tel": "04 67 13 69 82"
+    },
+    {
+      "nom": "Ludivine Galassi",
+      "initiales": "LG",
+      "role": "Responsable Première Marche, coaching BIC",
+      "email": "ludivine.galassi@montpellier.fr",
+      "tel": "04 67 13 49 62"
+    },
+    {
+      "nom": "Romain Lotoux",
+      "initiales": "RL",
+      "role": "Responsable Première Marche, coaching BIC, Montpellier Business Plan",
+      "email": "romain.lotoux@montpellier.fr",
+      "tel": "04 67 13 60 61"
+    },
+    {
+      "nom": "Alexandra Leprince",
+      "initiales": "AL",
+      "role": "Assistante organisation",
+      "email": "alexandra.leprine@montpellier.fr",
+      "tel": "04 67 14 53 35"
+    }
+  ],
+  "ressources": [
+    {
+      "nom": "Montpellier Business Plan",
+      "type": "Prévisionnel financier",
+      "lien": "https://montpellier-business-plan.com"
+    },
+    {
+      "nom": "Sécurité économique (SECO du BIC)",
+      "type": "Protéger son projet",
+      "lien": "https://bicmontpellier.github.io/seco/"
+    },
+    {
+      "nom": "Rencontres du BIC",
+      "type": "Agenda",
+      "lien": "https://www.bic-montpellier.com/fr/lagenda-du-bic"
+    },
+    {
+      "nom": "French Tech Méditerranée",
+      "type": "Événements",
+      "lien": "https://lafrenchtechmed.com/"
+    },
+    {
+      "nom": "Lettre M",
+      "type": "Agenda économique",
+      "lien": "https://www.lalettrem.fr/agenda-m"
+    },
+    {
+      "nom": "Podcast « Passe-moi le BIC »",
+      "type": "Podcast",
+      "lien": "https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups"
+    }
+  ]
+}

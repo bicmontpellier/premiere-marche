@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if title and page.url != "/" %}{{ title | safe }} · {% endif %}Première Marche{% if promo.nom %} · Promo {{ promo.nom }}{% endif %}</title>
+<meta name="description" content="{{ resume or site.introduction }}">
+{% if not site.indexable or nonIndexable %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<style>:root{--promo:{{ promo.couleur or "#1d3f8f" }};--promo-vif:{{ promo.couleur_vive or "#f2b51d" }}}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V22h8v-8h8V6h12v24z' fill='%231d3f8f'/%3E%3Crect x='20' y='2' width='8' height='3' fill='%23f2b51d'/%3E%3C/svg%3E">
+</head>
+<body{% if corps %} class="{{ corps }}"{% endif %}>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Accueil, Première Marche">
+      <svg class="brand-marches" viewBox="0 0 40 32" aria-hidden="true"><path d="M0 32V24h10v-8h10V8h10V0h10v32z"/></svg>
+      <span class="brand-txt"><span class="mark">Première Marche</span><small>{% if promo.nom %}Promo {{ promo.nom }}{% endif %}{% if promo.code %} · {{ promo.code }}{% endif %}</small></span>
+    </a>
+    <nav class="main" aria-label="Menu principal">
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>L'escalier</a>
+      {%- for p in collections.pages %}{% if not p.data.horsMenu %}
+      <a href="{{ p.url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.data.menu or p.data.title }}</a>
+      {%- endif %}{% endfor %}
+      <a href="/annuaire/"{% if page.url == "/annuaire/" %} aria-current="page"{% endif %}><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg>Annuaire</a>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+{{ content | safe }}
+</main>
+<footer class="pied">
+  <div class="wrap pied-grille">
+    <div>
+      <a class="pied-bic" href="https://www.bic-montpellier.com/fr"><img src="/assets/img/logo-bic.jpg" alt="Montpellier BIC" width="120" height="52"></a>
+      <p>Première Marche est un programme du BIC de Montpellier Méditerranée Métropole, à la Halle de l'Innovation.</p>
+      <p><a href="mailto:bic@montpellier3m.fr">bic@montpellier3m.fr</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+    </div>
+    <figure class="cofinancement">
+      <img src="/assets/img/cofinancement-fse.png" alt="L'Europe s'engage, l'Occitanie agit. Union européenne. Région Occitanie Pyrénées-Méditerranée. Projet cofinancé par le Fonds social européen." width="900" height="207">
+    </figure>
+  </div>
+</footer>
+<script src="/assets/marches.js"></script>
+</body>
+</html>

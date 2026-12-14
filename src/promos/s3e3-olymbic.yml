@@ -1,0 +1,136 @@
+# Promo Olymbic (session S3E3, automne 2026). Archivée : n'est publiée que si elle est la promo en cours (Réglages).
+code: S3E3
+nom: Olymbic
+accroche: L'ascension collective vers l'innovation
+banniere: olymbic.jpg
+couleur: "#1d3f8f"
+couleur_vive: "#f2b51d"
+debut: "2026-10-08"
+fin: "2026-11-24"
+lieu: Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier
+seances:
+  - titre: Démarrage Première Marche santé - Posture entrepreneuriale - Proposition de valeur
+    titre_court: Kick-off, posture et proposition de valeur
+    type: marche
+    debut: "2026-10-08T09:00"
+    intervenants: [AL, LG, Posity - Emily Garin, RL]
+    objectifs: |
+      - Kick-off : lancement et cadrage du programme, présentation de Miro
+      - Posture entrepreneuriale : définir son profil, identifier ses forces et ses faiblesses
+      - Identifier les compétences clés, présentes ou manquantes dans le projet, nécessaires pour atteindre le bon niveau de légitimité
+    preparer: |
+      Le support présenté en séance contient le lien vers Miro pour accéder aux outils.
+    outils: |
+      **Podcast du BIC** : [Passe-moi le BIC](https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups)
+
+      - [Startup : comment choisir ses co-fondateurs ou co-fondatrices ?](https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups/startup-comment-choisir-ses-associes)
+      - [Entreprendre en couple : vrai défi ou véritable chance pour une startup ?](https://podcast.ausha.co/passe-moi-le-bic-dans-les-coulisses-des-startups/entreprendre-en-couple-vrai-defi-ou-veritable-chance-pour-une-startup)
+
+      **Trouver un associé** : [cofondateur.fr](https://www.cofondateur.fr/), [massocier.fr](https://massocier.fr/), [Tandem (Les Deeptech)](https://www.lesdeeptech.fr/tandem/)
+
+      **Parcours d'entrepreneurs**
+
+      - [Loïc Soubeyrand (Swile, Teads)](https://www.youtube.com/playlist?list=PLNjyGbqDr1jvucouX9cWFAw3mjK2iMwFE)
+      - [Julie Chapon (Yuka)](https://www.youtube.com/watch?v=V0F-I898hbc)
+      - Les pionniers chez Fred Mazzella
+      - [Le Gratin, Pauline Laigneau](https://paulinelaigneau.com/podcasts/)
+      - [Génération Do It Yourself](https://www.gdiy.fr/)
+
+      **Livres**
+
+      - *The Hard Thing about Hard Things* de Ben Horowitz ([version traduite : *Hard Things, entreprendre dans l'incertitude*](https://www.amazon.fr/gp/product/B07GZ5R5QZ))
+      - [Sélection de livres sur l'entrepreneuriat (Maddyness)](https://www.maddyness.com/2020/10/21/entrepreneuriat-livre-backpack/)
+
+  - titre: Positionnement marché
+    type: marche
+    debut: "2026-10-13T09:30"
+    intervenants: [Posity - Emily Garin]
+    objectifs: |
+      - Faisabilité économique
+      - Évaluation de la profondeur de marché (volume et valeur)
+      - Segmentation du marché adressable
+      - Concurrents présents et différenciation pour définir son positionnement
+
+  - titre: Utiliser l'IA pour son étude de marché
+    type: marche
+    debut: "2026-10-13T14:00"
+    intervenants: [Transition IA - Yohann Kopp]
+
+  - titre: Stratégie de communication & construction du pitch
+    type: marche
+    debut: "2026-10-20T09:30"
+    intervenants: [Posity - Emily Garin]
+    objectifs: |
+      - Présentation des éléments clés d'un pitch réussi
+      - Présentation de la trame proposée pour le pitch final
+      - Retours et questions sur le Montpellier Business Plan
+      - Point mort du projet
+      - Grands ratios sur la viabilité du projet
+      - Premiers éléments sur la chaîne du financement de l'innovation
+
+  - titre: Prévisionnels financiers - Montpellier Business Plan
+    titre_court: Prévisionnels financiers (MBP)
+    type: marche
+    debut: "2026-10-22T09:30"
+    intervenants: [Intervention BIC, RL]
+    preparer: |
+      Avoir créé un compte sur le Montpellier Business Plan et venir avec un ordinateur.
+    outils: |
+      - [Connexion au Montpellier Business Plan](https://montpellier-business-plan.com/)
+      - [Notice d'utilisation du MBP](https://bicmontpellier.github.io/notice-mbp/)
+
+  - titre: Itération Proposition de Valeur & business model à partir du terrain
+    titre_court: Itération proposition de valeur et business model
+    type: marche
+    debut: "2026-11-03T09:30"
+    intervenants: [Posity - Emily Garin]
+    objectifs: |
+      - Identifier la future offre qui sera mise sur le marché
+      - Vérifier qu'elle est différenciante pour asseoir le positionnement de l'entreprise
+      - Exprimer la proposition de valeur
+
+  - titre: Analyse croisée marché / prévisionnel financier
+    type: marche
+    debut: "2026-11-10T09:30"
+    intervenants: [Coaching BIC, BF, FD, GP, LG, PGG, RL, SV]
+    objectifs: |
+      - Retour sur les données marché, acteurs, concurrents, segments de marché prioritaires
+      - Identifier et tout connaître sur au minimum 3 concurrents ou solutions alternatives
+      - Identifier 3 premiers clients
+    preparer: |
+      - Avoir les premières données chiffrées du marché (TAM, SAM, SOM)
+      - Se positionner par rapport à la concurrence
+      - Définir ses personae
+      - Avoir échangé avec ses futurs clients sur le terrain
+    outils: |
+      **Outils de sondage** : [Eval&Go](https://www.evalandgo.com/fr/), [Typeform](https://www.typeform.com/fr/), [SurveyMonkey](https://fr.surveymonkey.com/)
+
+      **Fichiers d'entreprises** : [societe.com](https://www.societe.com/), [Infogreffe](https://www.infogreffe.fr/), [Pappers](https://www.pappers.fr/)
+
+  - titre: Training pitch
+    type: marche
+    debut: "2026-11-19T09:30"
+    salle: Salles Chopinet et Carpentier (rez-de-chaussée)
+    intervenants: [Posity - Emily Garin]
+    preparer: |
+      Préparer un pitch et s'entraîner à tenir le temps !
+
+  - titre: Finale !
+    type: marche
+    debut: "2026-11-24T09:30"
+    intervenants: []
+
+  - titre: Permanences experts
+    type: continu
+    debut: "2026-10-08T09:30"
+    fin: "2026-11-24T09:30"
+    intervenants: []
+    objectifs: |
+      Pendant toute la durée du programme, vous pouvez rencontrer les experts du BIC lors de leurs permanences.
+    outils: |
+      - [Permanences experts du BIC](https://www.bic-montpellier.com/permanences-experts-du-bic-1)
+
+  - titre: Place Créative, salon de l'entrepreneuriat
+    type: apres
+    debut: "2026-12-02T09:00"
+    intervenants: []

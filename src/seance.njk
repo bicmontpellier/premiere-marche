@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: promo.seances
+  size: 1
+  alias: s
+permalink: "/seances/{{ s.id }}/"
+eleventyComputed:
+  title: "{{ s.titre_court or s.titre }}"
+---
+{%- set n = promo.marches | length -%}
+<article class="wrap seance" data-debut="{{ s.debut }}"{% if s.fin %} data-fin="{{ s.fin }}"{% endif %}>
+  <p class="fil"><a href="/">L'escalier</a> / {% if s.type == "marche" %}Marche {{ s.rang }} sur {{ n }}{% elif s.type == "continu" %}En continu{% else %}Après la finale{% endif %}</p>
+  <header class="seance-tete">
+    {% if s.type == "marche" %}<span class="seance-num" aria-hidden="true">{{ s.rang | deux }}</span>{% endif %}
+    <div>
+      <h1>{{ s.titre }}</h1>
+      <p class="seance-quand">
+        {% if s.fin %}Du {{ s.debut | jour }} au {{ s.fin | jour }}{% else %}{{ s.debut | jour }}{% if s.debut | heure %}, {{ s.debut | heure }}{% endif %}{% endif %}
+        <span class="marche-etat"></span>
+      </p>
+      <p class="seance-lieu">{{ promo.lieu }}{% if s.salle %} · <b>{{ s.salle }}</b>{% endif %}</p>
+    </div>
+  </header>
+
+  <div class="seance-grille">
+    <div class="seance-corps">
+      {% if s.objectifs %}<section><h2>Objectifs</h2><div class="prose">{{ s.objectifs | md | safe }}</div></section>{% endif %}
+      {% if s.preparer %}<section class="a-preparer"><h2>À préparer</h2><div class="prose">{{ s.preparer | md | safe }}</div></section>{% endif %}
+      {% if s.outils %}<section><h2>Outils et liens</h2><div class="prose">{{ s.outils | md | safe }}</div></section>{% endif %}
+      {% if not s.objectifs and not s.preparer and not s.outils %}<p class="discret">Le programme détaillé de cette séance sera précisé par l'équipe.</p>{% endif %}
+    </div>
+    <aside class="seance-cote">
+      {% if s.intervenants.length %}
+      <h2>Intervenants</h2>
+      <ul class="pastilles">{% for i in s.intervenants %}<li>{{ i | intervenant }}</li>{% endfor %}</ul>
+      {% endif %}
+      <h2>Rappel</h2>
+      <p>Pensez à signer la feuille de présence. <a href="/engagement/">Pourquoi c'est important</a></p>
+    </aside>
+  </div>
+
+  {% if s.type == "marche" %}
+  {%- set prec = promo.marches[s.rang - 2] if s.rang > 1 else null -%}
+  {%- set suiv = promo.marches[s.rang] if s.rang < n else null -%}
+  <nav class="seance-nav" aria-label="Marches voisines">
+    {% if prec %}<a class="nav-prec" href="/seances/{{ prec.id }}/"><span>↙ Marche {{ prec.rang }}</span>{{ prec.titre_court or prec.titre }}</a>{% else %}<span></span>{% endif %}
+    {% if suiv %}<a class="nav-suiv" href="/seances/{{ suiv.id }}/"><span>Marche {{ suiv.rang }} ↗</span>{{ suiv.titre_court or suiv.titre }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>

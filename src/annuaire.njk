@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+title: Annuaire de la promo
+permalink: /annuaire/
+nonIndexable: true
+---
+<article class="wrap annuaire">
+  <p class="fil"><a href="/">L'escalier</a> / Annuaire</p>
+  <h1>Annuaire de la promo {{ promo.nom }}</h1>
+  <p class="chapo">{{ site.annuaire_intro }}</p>
+
+  <form class="verrou-form" id="verrou" autocomplete="off">
+    <svg class="verrou-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 1 0-4 0z"/></svg>
+    <label for="mdp">Mot de passe de la promo</label>
+    <div class="verrou-ligne">
+      <input id="mdp" name="mdp" type="password" required autocomplete="current-password" spellcheck="false">
+      <button class="btn" type="submit">Ouvrir l'annuaire</button>
+    </div>
+    <p class="verrou-msg" id="verrou-msg" role="status"></p>
+    <noscript><p class="verrou-msg erreur">L'annuaire nécessite JavaScript pour être déchiffré dans votre navigateur.</p></noscript>
+  </form>
+
+  <div id="annuaire" hidden>
+    <div class="annuaire-barre">
+      <p id="annuaire-compte"></p>
+      <input type="search" id="annuaire-filtre" placeholder="Filtrer : projet, nom, secteur…" aria-label="Filtrer l'annuaire">
+      <button class="btn btn-discret" type="button" id="verrouiller">Verrouiller</button>
+    </div>
+    <ul class="projets" id="projets"></ul>
+  </div>
+</article>
+<script>window.ANNUAIRE = { donnees: "{{ '/annuaire-chiffre/donnees.json' | url }}", fichiers: "{{ '/annuaire-chiffre/' | url }}" };</script>
+<script src="/assets/annuaire.js"></script>

@@ -1,0 +1,101 @@
+---
+layout: layouts/base.njk
+corps: accueil
+---
+{%- set n = promo.marches | length -%}
+<section class="hero">
+  <div class="wrap hero-grille">
+    <div class="hero-txt">
+      <p class="kicker">Programme Première Marche{% if promo.code %} · Session {{ promo.code }}{% endif %}</p>
+      <h1><span class="h1-petit">Promo</span> {{ promo.nom }}</h1>
+      {% if promo.accroche %}<p class="accroche">{{ promo.accroche }}</p>{% endif %}
+      <dl class="hero-faits">
+        {% if promo.debut %}<div><dt>Dates</dt><dd>du {{ promo.debut | jourMois }} au {{ promo.fin | jourLong }}</dd></div>{% endif %}
+        {% if n %}<div><dt>Parcours</dt><dd>{{ n }} marches jusqu'à la finale</dd></div>{% endif %}
+        {% if promo.lieu %}<div><dt>Lieu</dt><dd><a href="/infos-pratiques/">{{ promo.lieu.split(",")[0] }}</a></dd></div>{% endif %}
+      </dl>
+      <p class="intro">{{ site.introduction }}</p>
+    </div>
+    {% if promo.banniere %}
+    <figure class="hero-banniere"><img src="{{ promo.banniere }}" alt="Bannière de la promo {{ promo.nom }}" width="1400" height="933"></figure>
+    {% else %}
+    <figure class="hero-banniere vide" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M0 80V64h24V48h24V32h24V16h24V0h24v80z"/></svg><figcaption>La bannière arrive avec le nom de la promo</figcaption></figure>
+    {% endif %}
+  </div>
+</section>
+
+{% if n %}
+<section class="wrap prochaine" id="prochaine" hidden aria-live="polite">
+  <p class="prochaine-label"></p>
+  <a class="prochaine-carte" href="#">
+    <span class="prochaine-date"></span>
+    <span class="prochaine-titre"></span>
+    <span class="prochaine-plus">Voir la séance →</span>
+  </a>
+</section>
+
+<section class="wrap bloc-escalier" aria-labelledby="t-escalier">
+  <div class="escalier-zone">
+  <div class="escalier-tete">
+    <h2 id="t-escalier">L'escalier</h2>
+    <p>Une séance, une marche. On grimpe ensemble jusqu'à la finale.</p>
+    {% for s in promo.continues %}
+    <a class="note-continue" href="/seances/{{ s.id }}/"><b>En continu</b> du {{ s.debut | jourCourt }} au {{ s.fin | jourCourt }} : {{ s.titre_court or s.titre }}</a>
+    {% endfor %}
+    {% for s in promo.apres %}
+    <a class="note-continue apres" href="/seances/{{ s.id }}/"><b>Et après</b> {{ s.debut | jourCourt }} : {{ s.titre_court or s.titre }}</a>
+    {% endfor %}
+  </div>
+  <ol class="escalier" style="--n:{{ n }}" data-escalier>
+    {%- for s in promo.marches %}
+    <li class="marche{% if loop.last %} sommet{% endif %}" style="--i:{{ loop.index0 }}" data-debut="{{ s.debut }}" data-titre="{{ s.titre_court or s.titre }}" data-url="{{ ('/seances/' + s.id + '/') | url }}" data-quand="{{ s.debut | jour }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}">
+      <a class="marche-bloc" href="/seances/{{ s.id }}/">
+        <span class="marche-num" aria-hidden="true">{{ s.rang | deux }}</span>
+        <span class="marche-txt">
+          <span class="marche-quand"><time datetime="{{ s.debut }}">{{ s.debut | jourCourt }}{% if s.debut | heure %} · {{ s.debut | heure }}{% endif %}</time><span class="marche-etat"></span></span>
+          <span class="marche-titre">{{ s.titre_court or s.titre }}</span>
+          {% if s.intervenants.length %}<span class="marche-qui">{% for i in s.intervenants %}{{ i | intervenant }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+        </span>
+      </a>
+      {% if loop.last %}<svg class="fanion" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 48V2" stroke="currentColor" stroke-width="3"/><path class="fanion-tissu" d="M6 3h30l-8 9 8 9H6z"/></svg>{% endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+  </div>
+  <p class="sol">Halle de l'Innovation · départ le {{ promo.marches[0].debut | jourLong }}</p>
+</section>
+{% else %}
+<section class="wrap bloc-escalier vide">
+  <h2>L'escalier se construit</h2>
+  <p>Le calendrier de la promo sera publié ici avant le démarrage du programme.</p>
+</section>
+{% endif %}
+
+<section class="wrap raccourcis" aria-label="Pour bien démarrer">
+  <a class="raccourci" href="/infos-pratiques/"><span class="raccourci-k">Venir</span><b>Infos pratiques</b><span>La Halle de l'Innovation, le coworking, les déjeuners.</span></a>
+  <a class="raccourci" href="/engagement/"><span class="raccourci-k">S'engager</span><b>Engagement et financement</b><span>Feuilles de présence, évaluations, formulaire FSE.</span></a>
+  <a class="raccourci verrou" href="/annuaire/"><span class="raccourci-k">Se connaître</span><b>Annuaire de la promo</b><span>Les projets et leurs porteurs, avec le mot de passe de la promo.</span></a>
+</section>
+
+<section class="wrap deux-col">
+  <div>
+    <h2 class="h-ligne">L'équipe</h2>
+    <ul class="equipe">
+      {%- for p in site.equipe %}
+      <li>
+        <b>{{ p.nom }}</b>
+        <span class="equipe-role">{{ p.role }}</span>
+        <span class="equipe-co"><a href="mailto:{{ p.email }}">{{ p.email }}</a>{% if p.tel %} · <a href="{{ p.tel | tel }}">{{ p.tel }}</a>{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div>
+    <h2 class="h-ligne">Ressources utiles</h2>
+    <ul class="ressources">
+      {%- for r in site.ressources %}
+      <li><a href="{{ r.lien }}" target="_blank" rel="noopener"><b>{{ r.nom }}</b><span>{{ r.type }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

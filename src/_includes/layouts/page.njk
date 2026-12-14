@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<article class="wrap page">
+  <p class="fil"><a href="/">L'escalier</a> / {{ title }}</p>
+  <h1>{{ title }}</h1>
+  {% if resume %}<p class="chapo">{{ resume }}</p>{% endif %}
+  {% if photo %}<figure class="page-photo"><img src="{{ photo }}" alt="" width="1400" height="630" loading="lazy"></figure>{% endif %}
+  <div class="prose page-prose">
+    {{ content | safe }}
+  </div>
+</article>
