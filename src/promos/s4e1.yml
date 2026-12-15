@@ -9,7 +9,7 @@ debut: "2027-02-25"
 fin: "2027-04-22"
 lieu: Halle de l'Innovation, 10 place Françoise Héritier, 34000 Montpellier
 # Salle de toutes les séances, sauf indication contraire dans la séance
-salle: C123
+salle: C121-C123
 # Noms affichés pour les codes utilisés dans « Animé par » : à compléter quand les prestataires seront retenus
 animateurs:
   - { code: Presta A, nom: Prestataire A }
